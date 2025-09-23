@@ -69,7 +69,7 @@ const PROVIDERS = {
       name: 'ZhipuAI',
       handler: () => require("./providers/zhipuai"),
       llmModels: [
-          { id: 'glm-4v-flash', name: 'GLM 4V FLASH' },
+          { id: 'glm-4.5v', name: 'GLM 4.5V' },
       ],
       sttModels: [],
   },

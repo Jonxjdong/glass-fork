@@ -22,7 +22,7 @@ class ZhipuAIProvider {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    model: "glm-4v-flash", // A common, fast model
+                    model: "glm-4.5v", // A common, fast model
                     messages: [{ role: "user", content: "Hello" }],
                     max_tokens: 1
                 })
@@ -58,13 +58,13 @@ async function createSTT({ apiKey, language = 'en', callbacks = {}, ...config })
  * Creates a ZhipuAI LLM instance for synchronous calls.
  * @param {object} opts - Configuration options
  * @param {string} opts.apiKey - ZhipuAI API key
- * @param {string} [opts.model='glm-4v-flash'] - Model name
+ * @param {string} [opts.model='glm-4.5v'] - Model name
  * @param {number} [opts.temperature=0.75] - Temperature
  * @param {number} [opts.maxTokens=2048] - Max tokens
  * @param {number} [opts.topP=0.9] - Top P
  * @returns {object} LLM instance
  */
-function createLLM({ apiKey, model = 'glm-4v-flash', temperature = 0.75, maxTokens = 2048, topP = 0.9, ...config }) {
+function createLLM({ apiKey, model = 'glm-4.5v', temperature = 0.75, maxTokens = 2048, topP = 0.9, ...config }) {
     const callApi = async (messages) => {
         const response = await fetch(`${API_BASE_URL}/chat/completions`, {
             method: 'POST',
@@ -137,13 +137,13 @@ function createLLM({ apiKey, model = 'glm-4v-flash', temperature = 0.75, maxToke
  * Creates a ZhipuAI streaming LLM instance.
  * @param {object} opts - Configuration options
  * @param {string} opts.apiKey - ZhipuAI API key
- * @param {string} [opts.model='glm-4v-flash'] - Model name
+ * @param {string} [opts.model='glm-4.5v'] - Model name
  * @param {number} [opts.temperature=0.75] - Temperature
  * @param {number} [opts.maxTokens=2048] - Max tokens
  * @param {number} [opts.topP=0.9] - Top P
  * @returns {object} Streaming LLM instance
  */
-function createStreamingLLM({ apiKey, model = 'glm-4v-flash', temperature = 0.75, maxTokens = 2048, topP = 0.9, ...config }) {
+function createStreamingLLM({ apiKey, model = 'glm-4.5v', temperature = 0.75, maxTokens = 2048, topP = 0.9, ...config }) {
     return {
         streamChat: async (messages) => {
             const response = await fetch(`${API_BASE_URL}/chat/completions`, {
